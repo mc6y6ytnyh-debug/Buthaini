@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إعداد هوية الكوفي | المحطة 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================
+       1) الألوان الأساسية — غيّري القيم هنا لتغيير هوية الألوان
+       ========================================================= */
+    :root {
+      --bg: #0b0907;
+      --card: #17130f;
+      --card-2: #1f1914;
+      --accent: #d4af37;
+      --accent-ink: #140f09;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --accent-border: rgba(212, 175, 55, 0.25);
+      --text: #f7f1e6;
+      --muted: #b6a793;
+      --ok: #38c172;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at 50% 0%, #1e1711 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* رأس الصفحة: الشعار والاسم والفرع */
+    .brand-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .brand-tag-en {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .brand-tag-ar {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .brand-location {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ok);
+    }
+
+    .status-pill .sep {
+      color: var(--muted);
+    }
+
+    /* بطاقة تجربة سريعة للألوان والهوية أثناء التأسيس */
+    .preview-card {
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .preview-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .preview-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .sample-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-2);
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .sample-name {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .sample-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .sample-price {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent);
+      direction: ltr;
+    }
+
+    .accent-btn {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* أسفل الصفحة: حسابات التواصل والرقم */
+    .footer-contact {
+      margin-top: 18px;
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .footer-heading {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .social-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--card-2);
+      border: 1px solid var(--accent-border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .contact-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .phone-box {
+      text-align: center;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.88rem;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="brand-header">
+      <div class="brand-title">
+        <span id="brandNameLeft">313</span>
+        <span id="brandLogo">🌿</span>
+        <span id="brandNameRight">CAFE</span>
+      </div>
+      <div class="brand-tag-en" id="brandTagEn">SPECIALTY COFFEE • BAHRAIN</div>
+      <div class="brand-tag-ar" id="brandTagAr">قهوة مختصة • البحرين</div>
+      <div class="brand-location" id="brandLocation">المحرق، البحرين | Muharraq, Bahrain</div>
+
+      <div class="status-pill">
+        <span id="openTextAr">مفتوح</span>
+        <span class="sep">•</span>
+        <span id="openHoursEn" dir="ltr">Open: 6:00 AM - 1:00 AM</span>
+      </div>
+    </header>
+
+    <section class="preview-card">
+      <div class="preview-title">معاينة الهوية والألوان — المحطة 1</div>
+      <p class="preview-note">
+        هذه الصفحة مخصصة لاختبار الهوية والألوان وبيانات التواصل قبل إضافة بقية المنيو، السلة، الإدارة، وشاشة الكاشير في المحطات القادمة.
+      </p>
+      <div class="sample-row">
+        <div>
+          <div class="sample-name">كورتادو مختص • Specialty Cortado</div>
+          <div class="sample-sub">نموذج لعرض خط السعر والعملة</div>
+        </div>
+        <div class="sample-price" id="samplePrice">1.500 BHD</div>
+      </div>
+      <button class="accent-btn" onclick="alert('الهوية والألوان جاهزة للانتقال للمحطة الثانية!')">
+        اختبار لون الزر المميز
+      </button>
+    </section>
+
+    <footer class="footer-contact">
+      <div class="footer-heading">تواصل معنا • Follow & Contact</div>
+      <div class="social-grid" id="socialLinks"></div>
+      <div class="phone-box" id="phoneBox"></div>
+    </footer>
+  </div>
+
+  <script>
+    /* =========================================================
+       2) دفتر هوية الكوفي — عدّلي بيانات أي كوفي من هنا فقط
+       ========================================================= */
+    const CAFE_CONFIG = {
+      pageTitle: '313 CAFE | Specialty Coffee',
+      nameLeft: '313',
+      nameRight: 'CAFE',
+      logo: '🌿',
+      tagEn: 'SPECIALTY COFFEE • BAHRAIN',
+      tagAr: 'قهوة مختصة • البحرين',
+      location: 'المحرق، البحرين | Muharraq, Bahrain',
+      openTextAr: 'مفتوح',
+      openHoursEn: 'Open: 6:00 AM - 1:00 AM',
+      currencyCode: 'BHD',
+      currencySymbolAr: 'د.ب',
+      samplePrice: 1.500,
+
+      // بيانات التواصل — اتركي أي حساب فارغ "" ليختفي تلقائياً
+      instagram: '313cafe.bh',       // بدون @ أو رابط كامل، يكتب اسم الحساب فقط
+      tiktok: '',                 // مثال: '313cafe.bh'
+      snapchat: '',               // مثال: 'cafe313.bh'
+      phoneIntl: '97366631377',   // الرقم الدولي بدون أصفار بادئة أو +
+      phoneDisplay: '+973 6663 1377'
+    };
+
+    /* =========================================================
+       3) توزيع البيانات تلقائياً على عناصر الصفحة
+       ========================================================= */
+    function applyBrandConfig() {
+      document.title = CAFE_CONFIG.pageTitle;
+      document.getElementById('brandNameLeft').textContent = CAFE_CONFIG.nameLeft;
+      document.getElementById('brandNameRight').textContent = CAFE_CONFIG.nameRight;
+      document.getElementById('brandLogo').textContent = CAFE_CONFIG.logo;
+      document.getElementById('brandTagEn').textContent = CAFE_CONFIG.tagEn;
+      document.getElementById('brandTagAr').textContent = CAFE_CONFIG.tagAr;
+      document.getElementById('brandLocation').textContent = CAFE_CONFIG.location;
+      document.getElementById('openTextAr').textContent = CAFE_CONFIG.openTextAr;
+      document.getElementById('openHoursEn').textContent = CAFE_CONFIG.openHoursEn;
+
+      const formattedPrice = Number(CAFE_CONFIG.samplePrice).toFixed(3);
+      document.getElementById('samplePrice').textContent = `${formattedPrice} ${CAFE_CONFIG.currencyCode}`;
+
+      const socialContainer = document.getElementById('socialLinks');
+      const chips = [];
+
+      if (CAFE_CONFIG.instagram.trim()) {
+        const handle = CAFE_CONFIG.instagram.trim().replace(/^@/, '');
+        chips.push(`
+          <a class="contact-chip" href="https://instagram.com/${encodeURIComponent(handle)}" target="_blank" rel="noopener">
+            <span>📷</span>
+            <span>@${handle}</span>
+          </a>
+        `);
+      }
+
+      if (CAFE_CONFIG.tiktok.trim()) {
+        const handle = CAFE_CONFIG.tiktok.trim().replace(/^@/, '');
+        chips.push(`
+          <a class="contact-chip" href="https://www.tiktok.com/@${encodeURIComponent(handle)}" target="_blank" rel="noopener">
+            <span>🎵</span>
+            <span>@${handle}</span>
+          </a>
+        `);
+      }
+
+      if (CAFE_CONFIG.snapchat.trim()) {
+        const handle = CAFE_CONFIG.snapchat.trim().replace(/^@/, '');
+        chips.push(`
+          <a class="contact-chip" href="https://www.snapchat.com/add/${encodeURIComponent(handle)}" target="_blank" rel="noopener">
+            <span>👻</span>
+            <span>@${handle}</span>
+          </a>
+        `);
+      }
+
+      socialContainer.innerHTML = chips.join('');
+
+      const phoneBox = document.getElementById('phoneBox');
+      if (CAFE_CONFIG.phoneIntl.trim() || CAFE_CONFIG.phoneDisplay.trim()) {
+        const cleanDigits = CAFE_CONFIG.phoneIntl.trim().replace(/\D/g, '');
+        const href = cleanDigits ? `tel:+${cleanDigits}` : '#';
+        phoneBox.innerHTML = `
+          <a class="phone-link" href="${href}">
+            <span>📞</span>
+            <span>${CAFE_CONFIG.phoneDisplay}</span>
+          </a>
+        `;
+      } else {
+        phoneBox.innerHTML = '';
+      }
+    }
+
+    applyBrandConfig();
+  </script>
+</body>
+</html>
